@@ -8,6 +8,7 @@
   import Surah from "./Surah.svelte";
   import Meme from "./Meme.svelte";
   import Spinner from "./Spinner.svelte";
+  import KalenderLibur from "./KalenderLibur.svelte";
 
   let activeTab = $state("sholat");
   let moreOpen = $state(false);
@@ -16,6 +17,7 @@
     { id: "sholat", label: "Jadwal Sholat", short: "Sholat", icon: "🕌", primary: true },
     { id: "al-quran", label: "Ayat Al-quran", short: "Al-Quran", icon: "📖", primary: true },
     { id: "doa", label: "Doa Harian", short: "Doa", icon: "🤲", primary: true },
+    { id: "libur", label: "Kalender Libur", short: "Libur", icon: "🗓️" },
     { id: "quotes", label: "Quotes & Facts", short: "Quotes", icon: "💭" },
     { id: "cat", label: "Cat", short: "Cat", icon: "🐱" },
     { id: "football", label: "Football", short: "Football", icon: "⚽" },
@@ -68,6 +70,8 @@
       <div class="tab-content">
         {#if activeTab === "sholat"}
           <JadwalSholat />
+        {:else if activeTab === "libur"}
+          <KalenderLibur />
         {:else if activeTab === "quotes"}
           <div class="grid gap-3 md:grid-cols-2">
             <Quotes />
