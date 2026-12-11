@@ -1,28 +1,55 @@
 ---
 import { ViewTransitions } from "astro:transitions";
 import AdUnit from "../components/AdUnit.astro";
+
+interface Props {
+  title?: string;
+}
+
+const { title = "Astro App - Sholat, Al-Quran & Hiburan" } = Astro.props;
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#4f46e5" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Astro Basics</title>
+    <title>{title}</title>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1453358924217587" crossorigin="anonymous"></script>
     <ViewTransitions />
   </head>
 
   <body>
-    <slot />
-    <AdUnit />
+    <main class="app-shell">
+      <slot />
+      <AdUnit />
+    </main>
     <script is:inline>
       (adsbygoogle = window.adsbygoogle || []).push({});
     </script>
   </body>
 </html>
 
-<style>
-  html, body { margin: 0; width: 100%; height: 100%; }
+<style is:global>
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: #f9fafb;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Ruang untuk bottom navigation di mobile (termasuk safe-area/notch) */
+  .app-shell {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 768px) {
+    .app-shell {
+      padding-bottom: 1.5rem;
+    }
+  }
 </style>

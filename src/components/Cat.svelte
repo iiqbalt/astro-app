@@ -22,6 +22,6 @@
 
 <div class="card">
     <div class="card-body">
-        <img src="{result?.url}" class="max-h-[400px] w-[{result.width}] object-contain" alt="">
+        <img src="{result?.url}" class="mx-auto w-full max-h-[70vh] md:max-h-[400px] object-contain rounded-lg" alt="">
     </div>
 </div>

@@ -39,8 +39,8 @@
 <style>
     .spinner-container {
         position: relative;
-        width: 300px;
-        height: 300px;
+        width: min(300px, 80vw);
+        aspect-ratio: 1 / 1;
         margin: 20px auto;
         transition: transform 3s cubic-bezier(0.33, 1, 0.68, 1);
     }
@@ -56,12 +56,12 @@
         position: absolute;
         color: white;
         font-weight: bold;
-        font-size: 12px;
+        font-size: clamp(10px, 3vw, 12px);
         text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
         text-align: center;
         pointer-events: none;
         transform: translate(-50%, -50%);
-        max-width: 60px;
+        max-width: 20%;
         word-wrap: break-word;
         line-height: 1.1;
     }
@@ -82,17 +82,17 @@
     {#if items.length === 0}
         <div class="mb-3">
             <label class="block mb-1">Masukkan jumlah item:</label>
-            <input type="number" bind:value={count} class="border p-1 rounded w-20 text-center" min="1" />
-            <button on:click={setCount} class="ml-2 bg-blue-500 text-white px-2 py-1 rounded">OK</button>
+            <input type="number" bind:value={count} class="border p-2 rounded w-24 text-center" min="1" />
+            <button on:click={setCount} class="ml-2 bg-blue-500 text-white px-4 py-2 rounded">OK</button>
         </div>
     {/if}
 
     {#if inputs.length > 0 && items.length === 0}
         <div class="space-y-2">
             {#each inputs as val, i}
-                <input bind:value={inputs[i]} placeholder="Item {i + 1}" class="border p-1 w-full rounded" />
+                <input bind:value={inputs[i]} placeholder="Item {i + 1}" class="border p-2 w-full rounded" />
             {/each}
-            <button on:click={saveItems} class="mt-3 bg-green-500 text-white px-3 py-1 rounded">Simpan</button>
+            <button on:click={saveItems} class="mt-3 bg-green-500 text-white px-5 py-2 rounded">Simpan</button>
         </div>
     {/if}
 
@@ -133,12 +133,12 @@
                 {@const segmentAngle = 360 / items.length}
                 {@const textAngle = i * segmentAngle + segmentAngle / 2 - 90}
                 {@const textAngleRad = (textAngle * Math.PI) / 180}
-                {@const textX = 150 + 60 * Math.cos(textAngleRad)}
-                {@const textY = 150 + 60 * Math.sin(textAngleRad)}
+                {@const textX = 50 + 20 * Math.cos(textAngleRad)}
+                {@const textY = 50 + 20 * Math.sin(textAngleRad)}
                 
                 <div
                     class="slice-text"
-                    style="left: {textX}px; top: {textY}px;"
+                    style="left: {textX}%; top: {textY}%;"
                 >
                     {item}
                 </div>
@@ -147,7 +147,7 @@
 
         <button
             on:click={spin}
-            class="mt-4 bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-50"
+            class="mt-4 bg-blue-600 text-white px-6 py-3 rounded-lg disabled:opacity-50"
             disabled={spinning}
         >
             {spinning ? "⏳ Memutar..." : "🎡 Putar Spinner"}

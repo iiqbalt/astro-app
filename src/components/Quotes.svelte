@@ -21,7 +21,7 @@
 
 <div class="card">
     <div class="card-body">
-        <div class="font-bold text-2xl">{quote?.content}</div>
+        <div class="font-bold text-lg md:text-2xl">{quote?.content}</div>
         <div class="font-normal text-sm text-gray-400 mt-2">{quote?.author}</div>
     </div>
 </div>

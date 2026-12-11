@@ -30,10 +30,10 @@
     });
 </script>
 
-<div class="card bg-white shadow-md p-4 rounded-xl">
-    <div class="font-bold text-2xl mb-2">Potongan Ayat Random Hari Ini</div>
+<div class="card card-body">
+    <div class="font-bold text-lg md:text-2xl mb-3">Potongan Ayat Random Hari Ini</div>
     {#if ayat.text}
-        <div class="text-right text-xl mb-2">{ayat.text}</div>
+        <div class="text-right text-2xl md:text-3xl leading-loose mb-3" dir="rtl" lang="ar">{ayat.text}</div>
         <div class="text-gray-700">
             <span class="font-semibold">{surahInfo.name}</span> - Ayat {ayat.numberInSurah}
         </div>

@@ -22,13 +22,13 @@
 
 <div class="card">
     <div class="card-body text-center">
-        <h2 class="font-bold text-xl mb-2">{meme?.title}</h2>
+        <h2 class="font-bold text-base md:text-xl mb-3">{meme?.title}</h2>
 
         {#if meme?.url}
             <img
                 src={meme.url}
                 alt={meme.title}
-                class="rounded-lg mx-auto mb-3 max-h-96 object-contain"
+                class="rounded-lg mx-auto mb-3 max-h-[70vh] md:max-h-96 object-contain"
             />
         {:else}
             <p>Loading meme...</p>

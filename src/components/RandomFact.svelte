@@ -22,7 +22,7 @@
 
 <div class="card">
     <div class="card-body">
-        <div class="font-bold text-2xl">{fact?.text}</div>
-        <a href="{fact?.source_url}" target="_blank" class="font-normal text-sm text-gray-400 mt-2">{fact?.source_url}</a>
+        <div class="font-bold text-lg md:text-2xl">{fact?.text}</div>
+        <a href="{fact?.source_url}" target="_blank" class="block font-normal text-sm text-gray-400 mt-2 break-all">{fact?.source_url}</a>
     </div>
 </div>
