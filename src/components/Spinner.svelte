@@ -35,47 +35,6 @@
         }, 3000);
     }
 </script>
-
-<style>
-    .spinner-container {
-        position: relative;
-        width: min(300px, 80vw);
-        aspect-ratio: 1 / 1;
-        margin: 20px auto;
-        transition: transform 3s cubic-bezier(0.33, 1, 0.68, 1);
-    }
-
-    .spinner-svg {
-        width: 100%;
-        height: 100%;
-        border-radius: 50%;
-        border: 4px solid #ddd;
-    }
-
-    .slice-text {
-        position: absolute;
-        color: white;
-        font-weight: bold;
-        font-size: clamp(10px, 3vw, 12px);
-        text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
-        text-align: center;
-        pointer-events: none;
-        transform: translate(-50%, -50%);
-        max-width: 20%;
-        word-wrap: break-word;
-        line-height: 1.1;
-    }
-
-    .pointer {
-        width: 0;
-        height: 0;
-        border-left: 15px solid transparent;
-        border-right: 15px solid transparent;
-        border-top: 25px solid red;
-        margin: 0 auto;
-    }
-</style>
-
 <div class="p-4 max-w-md mx-auto text-center">
     <h2 class="text-xl font-bold mb-4">🎯 Random Spinner</h2>
 
@@ -97,12 +56,16 @@
     {/if}
 
     {#if items.length > 0}
-        <div class="pointer mt-4"></div>
+        <!-- Panah penunjuk (inline style: CSS scoped komponen tidak termuat di produksi) -->
         <div
-            class="spinner-container mt-4"
-            style="transform: rotate({rotation}deg);"
+            class="mt-4 mx-auto"
+            style="width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:25px solid red;"
+        ></div>
+        <div
+            class="relative mx-auto my-5 aspect-square w-[min(300px,80vw)]"
+            style="transform: rotate({rotation}deg); transition: transform 3s cubic-bezier(0.33, 1, 0.68, 1);"
         >
-            <svg class="spinner-svg" viewBox="0 0 200 200">
+            <svg class="w-full h-full rounded-full border-4 border-gray-300" viewBox="0 0 200 200">
                 {#each items as item, i}
                     {@const segmentAngle = 360 / items.length}
                     {@const startAngle = i * segmentAngle - 90}
@@ -137,8 +100,8 @@
                 {@const textY = 50 + 20 * Math.sin(textAngleRad)}
                 
                 <div
-                    class="slice-text"
-                    style="left: {textX}%; top: {textY}%;"
+                    class="absolute text-center font-bold text-white pointer-events-none"
+                    style="left: {textX}%; top: {textY}%; transform: translate(-50%, -50%); max-width: 20%; font-size: clamp(10px, 3vw, 12px); line-height: 1.1; word-wrap: break-word; text-shadow: 1px 1px 2px rgba(0,0,0,0.8);"
                 >
                     {item}
                 </div>
